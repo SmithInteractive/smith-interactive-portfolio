@@ -79,7 +79,19 @@ footer { border-top: 1px solid #292735; padding: 22px 8%; color: #aaa5ba; font-s
 <a href="https://smithinteractive.itch.io/drecavacshunt" target="_blank" rel="noopener noreferrer" class="button">Explore Drekavac's Hunt on itch.io ↗</a>
 <span class="project-tag">Unreal Engine</span><span class="project-tag">Horror</span><span class="project-tag">Puzzle</span><span class="project-tag">First-Person</span>
 <h4>The Process</h4>
-<p class="muted">The experience is built around exploring a cold crypt, solving puzzles, and managing light while avoiding the monster.</p>
+<p class="muted">in the early prototypes i made the mechanics for
+ * The players sprint mwchanic including, Stamina and impelementing of ui
+ * Thefootsteps detecting the surface type under the player. for ths i originaly used a sphere trace triggered off the players movment because we wern't going to have the player have a body but that caused issues. instead we added an invisible mesh plaing animations and i did a line trace off the animation instead.
+ * I also added the function of the lantern to set the intensity for the light and to drain over time and require fuel to stay lit or to be able to lit again.
+ * I was given the task to make some loud sounds and things to prototype the inviroment. i made and sorced some ambiance sounds i also programed some rats that would scurry around making noise.
+ ** for this i nade a basic ai to follow a spline and move only when a trigger box would activate it, This was okay for the prototype. In later builds i changed it so whem the player got close to the rats they would move, i had to also tweak this code to acount for the landscapes height being different to the flatter prototype.
+ ** I added sounds to the rats by checking if they were moving and if they were play a sound and stop the sound when they weren't with a random chance before they moved to hiss at the player.
+ * i finally was given the task of sound design were i was making, sorcing, implementing (mine and the other persons who gathered sounds), making dessions and sorcing feedback of the sounds for the enviroment and ui
+ ** in the prototype the ambiance would play 2d, music would just loop and other sounds would be on a random timer.
+ ** later i would convert sounds into meta sounds and have them bounce between ears. 
+ ** some of the sounds i made up bluprints for to play in certain areas, play in the level using attenuation to sound in the world and to move and change as the player progressed and to trigger other sounds off sound cues if the player was close to them ( I.E wind chimes if the player was close and the wind was strong enough to make the sound. 
+ ** other sounds i played off animations for the player and the monster.
+ ** i made and edited sounds in Audacity and unreal engine. .</p>
 </article>
 <article class="project project-featured">
 <p class="eyebrow">PROJECT 002 · IN DEVELOPMENT</p>
