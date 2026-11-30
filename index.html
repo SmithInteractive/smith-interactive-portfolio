@@ -1,92 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smith Interactive | Game Developer</title>
-  <style>
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: #0b0b10; color: #f5f3ff; font-family: Arial, sans-serif; line-height: 1.6; }
-    header { padding: 22px 8%; border-bottom: 1px solid #292735; display: flex; justify-content: space-between; align-items: center; }
-    header a { color: #c4b5fd; text-decoration: none; }
-    nav a { margin-left: 22px; font-size: 14px; }
-    .hero { min-height: 75vh; padding: 100px 8%; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(ellipse at 80% 40%, #302047, #0b0b10 60%); }
-    .eyebrow { color: #c4b5fd; letter-spacing: 3px; font-size: 12px; }
-    h1 { font-size: clamp(42px, 7vw, 78px); line-height: 1.05; margin: 15px 0; max-width: 850px; }
-    .accent { color: #c4b5fd; }
-    .intro { max-width: 540px; color: #b7b3c7; }
-    .button { display: inline-block; background: #c4b5fd; color: #111018; padding: 12px 18px; margin-top: 18px; text-decoration: none; font-weight: bold; width: fit-content; }
-    section { padding: 75px 8%; }
-    h2 { font-size: 36px; }
-    .project { background: #15141e; border: 1px solid #302b40; border-radius: 16px; padding: 20px; margin-top: 25px; overflow: hidden; }
-    .project-featured { position: relative; isolation: isolate; }
-    .project-featured::before { content: ""; position: absolute; inset: 0; background: url("Puzzle_platformer.png") center / cover no-repeat; opacity: 0.18; z-index: -1; }
-    .project-image { display: block; width: 100%; max-width: 650px; height: auto; border-radius: 16px; margin: 16px auto; }
-    .project-tag { display: inline-block; color: #d8ccff; border: 1px solid #51416d; padding: 5px 9px; margin: 5px 5px 5px 0; font-size: 12px; }
-    .muted { color: #b7b3c7; }
-    footer { border-top: 1px solid #292735; padding: 25px 8%; color: #aaa5ba; font-size: 13px; }
-    @media (max-width: 600px) {
-      header { align-items: flex-start; gap: 15px; flex-direction: column; }
-      nav a { margin: 0 15px 0 0; }
-      .hero { min-height: 65vh; padding-top: 70px; }
-      section { padding-top: 50px; padding-bottom: 50px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smith Interactive | Game Developer</title>
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #0b0b10; color: #f5f3ff; font-family: Arial, sans-serif; line-height: 1.55; }
+header { padding: 18px 8%; border-bottom: 1px solid #292735; display: flex; justify-content: space-between; align-items: center; }
+header a { color: #c4b5fd; text-decoration: none; }
+nav a { margin-left: 22px; font-size: 14px; }
+.hero { min-height: 58vh; padding: 72px 8%; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(ellipse at 80% 40%, #302047, #0b0b10 60%); }
+.eyebrow { color: #c4b5fd; letter-spacing: 3px; font-size: 12px; }
+h1 { font-size: clamp(42px, 7vw, 78px); line-height: 1.05; margin: 15px 0; max-width: 850px; }
+.accent { color: #c4b5fd; }
+.intro { max-width: 540px; color: #b7b3c7; }
+.button { display: inline-block; background: #c4b5fd; color: #111018; padding: 10px 16px; margin-top: 14px; text-decoration: none; font-weight: bold; width: fit-content; }
+section { padding: 44px 8%; }
+h2 { font-size: 36px; margin: 0 0 18px; }
+.project { background: #15141e; border: 1px solid #302b40; border-radius: 16px; padding: 18px; margin-top: 16px; overflow: hidden; }
+.project-featured { position: relative; isolation: isolate; }
+.project-featured::before { content: ""; position: absolute; inset: 0; background: url("Puzzle_platformer.png") center / cover no-repeat; opacity: 0.18; z-index: -1; }
+.project-drekavac::before { content: ""; position: absolute; inset: 0; background-image: none; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0.18; z-index: -1; }
+.project-image { display: block; width: 100%; max-width: 650px; height: auto; border-radius: 16px; margin: 14px auto; }
+.media-slider { width: 100%; max-width: 760px; margin: 16px auto; }
+.media-viewport { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #51416d; border-radius: 12px; background: #0b0b10; }
+.media-slot { display: none; width: 100%; height: 100%; object-fit: cover; }
+.media-slot.is-active { display: block; }
+.media-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; }
+.media-controls button { color: #f5f3ff; border: 1px solid #51416d; background: #15141e; padding: 7px 12px; cursor: pointer; }
+.media-count { color: #b7b3c7; font-size: 13px; }
+.project h3 { margin: 8px 0 12px; }
+.project h4 { margin: 18px 0 6px; }
+.project p { margin-top: 10px; }
+.project-tag { display: inline-block; color: #d8ccff; border: 1px solid #51416d; padding: 5px 9px; margin: 5px 5px 5px 0; font-size: 12px; }
+.muted { color: #b7b3c7; }
+footer { border-top: 1px solid #292735; padding: 22px 8%; color: #aaa5ba; font-size: 13px; }
+@media (max-width: 600px) {
+ header { align-items: flex-start; gap: 15px; flex-direction: column; }
+ nav a { margin: 0 15px 0 0; }
+ .hero { min-height: 55vh; padding-top: 56px; padding-bottom: 44px; }
+ section { padding-top: 34px; padding-bottom: 34px; }
+}
+</style>
 </head>
 <body>
-  <header>
-    <a href="#"><strong>SMITH INTERACTIVE</strong></a>
-    <nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a></nav>
-  </header>
-  <main>
-    <section class="hero">
-      <p class="eyebrow">GAME DEVELOPER · UNREAL ENGINE</p>
-      <h1>Benjamin Smith, <span class="accent">Making dreams playable.</span></h1>
-      <p class="intro">I'm Benjamin Smith, a game development student studying Year 2 in Advanced Diploma Game Design creating unusual mechanics, interactive experiences and playable worlds.</p>
-      <a class="button" href="#projects">Explore my projects ↘</a>
-    </section>
-    <section id="projects">
-      <h2>Featured <span class="accent">projects.</span></h2>
-      <article class="project">
-        <p class="eyebrow">PROJECT 001 · IN DEVELOPMENT</p>
-        <h3>Drekavac's Hunt</h3>
-        <p class="muted">A first-person puzzle horror game set in a dark crypt. Solve puzzles, avoid the monster lurking in the shadows, and find your way out.</p>
-        <a href="https://smithinteractive.itch.io/drecavacshunt" target="_blank" rel="noopener noreferrer" class="button">Explore Drekavac's Hunt on itch.io ↗</a>
-        <span class="project-tag">Unreal Engine</span><span class="project-tag">Horror</span><span class="project-tag">Puzzle</span><span class="project-tag">First-Person</span>
-      </article>
-      <article class="project project-featured">
-        <p class="eyebrow">PROJECT 002 · IN DEVELOPMENT</p>
-        <h3>Just Another Puzzle Platformer</h3>
-        <a href="https://smithinteractive.itch.io/justanotherpuzzleplatform" target="_blank" rel="noopener noreferrer" class="button">Download &amp; Play From ITCH.io ↗</a>
-        <img src="PortfolioBG.png" alt="Just Another Puzzle Platformer gameplay" class="project-image">
-        <p class="muted">This game is a puzzle platformer where breaking the rules is part of the solution. Players are encouraged and sometimes required to exploit mechanics, use literal cheats, and find unexpected ways to progress in the game.</p>
-        <span class="project-tag">Unreal Engine</span><span class="project-tag">Blueprints</span><span class="project-tag">UI Design</span><span class="project-tag">Level Design</span>
-        <h4>My contributions</h4>
-        <p class="muted">I developed all the game mechanics and UI using Blueprints, designed all the levels, and used models and textures from the Fab store to develop the environments and take the project beyond the greybox stage.</p>
-      </article>
-      <article class="project">
-        <p class="eyebrow">PROJECT 003 · WORK IN PROGRESS</p>
-        <h3>Interactive Story</h3>
-        <p class="muted">An interactive story that changes based on your choices. This story follows the main character as they attempt to take down the corruption in their town.</p>
-        <a href="https://smithinteractive.itch.io/hacked" target="_blank" rel="noopener noreferrer" class="button">Play Interactive Story On ITCH.io ↗</a>
-        <h4>My contributions</h4>
-        <p class="muted">I wrote the entire story and made all the mechanics using the code inside of Twine.</p>
-        <span class="project-tag">Twine</span><span class="project-tag">Interactive</span><span class="project-tag">Story Game</span>
-      </article>
-    </section>
-    <section id="about">
-      <p class="eyebrow">ABOUT ME</p>
-      <h2>Designer mindset. <span class="accent">Developer hands.</span></h2>
-      <p class="muted">I'm Benjamin Smith, a game development student focused on creating interactive experiences in Unreal Engine. I enjoy experimenting with mechanics, solving design problems, and turning greybox ideas into playable spaces.</p>
-    </section>
-    <section id="skills">
-      <p class="eyebrow">TOOLS OF THE TRADE</p>
-      <h2>My <span class="accent">toolkit.</span></h2>
-      <span class="project-tag">Unreal Engine</span><span class="project-tag">Blueprints</span><span class="project-tag">Game Mechanics</span><span class="project-tag">UI Development</span><span class="project-tag">Level Design</span><span class="project-tag">Interactive Stories</span>
-    </section>
-  </main>
-  <footer>© <span id="year"></span> Benjamin Smith · Smith Interactive</footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<header>
+<a href="#"><strong>SMITH INTERACTIVE</strong></a>
+<nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a></nav>
+</header>
+<main>
+<section class="hero">
+<p class="eyebrow">GAME DEVELOPER · UNREAL ENGINE</p>
+<h1>Benjamin Smith, <span class="accent">Making dreams playable.</span></h1>
+<p class="intro">I'm Benjamin Smith, a game development student studying Year 2 in Advanced Diploma Game Design creating unusual mechanics, interactive experiences and playable worlds.</p>
+<a class="button" href="#projects">Explore my projects ↘</a>
+</section>
+<section id="projects">
+<p class="eyebrow">PROJECTS</p>
+<h2>Featured <span class="accent">projects.</span></h2>
+<article class="project project-featured project-drekavac">
+<p class="eyebrow">PROJECT 001 · IN DEVELOPMENT</p>
+<h3>Drekavac's Hunt</h3>
+<p class="muted">Drecavac's Hunt is a first-person puzzle horror game where you the player have to survive and escape the monsters lair. You awake in a dark cold crypt, Reading the notes from you mentor you realise you're in the monsters lair, But it is a prison meant to contain the monster. So you'll have to solve puzzles, while avoiding the monster lurking in the shadows. your light will be your guide in the dark but will also be your undoing if you aren't careful, can you make it out alive?</p>
+<div class="media-slider" data-slider aria-label="Drekavac's Hunt media">
+<div class="media-viewport">
+<div class="media-slot is-active" aria-label="Empty media slot 1"></div>
+<div class="media-slot" aria-label="Empty media slot 2"></div>
+<div class="media-slot" aria-label="Empty media slot 3"></div>
+</div>
+<div class="media-controls">
+<button type="button" data-previous aria-label="Previous media">←</button>
+<span class="media-count" aria-live="polite">1 / 3</span>
+<button type="button" data-next aria-label="Next media">→</button>
+</div>
+</div>
+<a href="https://smithinteractive.itch.io/drecavacshunt" target="_blank" rel="noopener noreferrer" class="button">Explore Drekavac's Hunt on itch.io ↗</a>
+<span class="project-tag">Unreal Engine</span><span class="project-tag">Horror</span><span class="project-tag">Puzzle</span><span class="project-tag">First-Person</span>
+<h4>The Process</h4>
+<p class="muted">The experience is built around exploring a cold crypt, solving puzzles, and managing light while avoiding the monster.</p>
+</article>
+<article class="project project-featured">
+<p class="eyebrow">PROJECT 002 · IN DEVELOPMENT</p>
+<h3>Just Another Puzzle Platformer</h3>
+<a href="https://smithinteractive.itch.io/justanotherpuzzleplatform" target="_blank" rel="noopener noreferrer" class="button">Download &amp; Play From ITCH.io ↗</a>
+<img src="PortfolioBG.png" alt="Just Another Puzzle Platformer gameplay" class="project-image">
+<p class="muted">This game is a puzzle platformer where breaking the rules is part of the solution. Players are encouraged and sometimes required to exploit mechanics, use literal cheats, and find unexpected ways to progress in the game.</p>
+<span class="project-tag">Unreal Engine</span><span class="project-tag">Blueprints</span><span class="project-tag">UI Design</span><span class="project-tag">Level Design</span>
+<h4>The Process</h4>
+<p class="muted">I prototyped the mechanics and UI in Blueprints, then designed the levels and developed the environments beyond the greybox stage.</p>
+<h4>My contributions</h4>
+<p class="muted">I developed all the game mechanics and UI using Blueprints, designed all the levels, and used models and textures from the Fab store to develop the environments and take the project beyond the greybox stage.</p>
+</article>
+<article class="project">
+<p class="eyebrow">PROJECT 003 · WORK IN PROGRESS</p>
+<h3>Interactive Story</h3>
+<p class="muted">An interactive story that changes based on your choices. This story follows the main character as they attempt to take down the corruption in their town.</p>
+<a href="https://smithinteractive.itch.io/hacked" target="_blank" rel="noopener noreferrer" class="button">Play Interactive Story On ITCH.io ↗</a>
+<h4>My contributions</h4>
+<p class="muted">I wrote the entire story and made all the mechanics using the code inside of Twine.</p>
+<h4>The Process</h4>
+<p class="muted">I wrote the branching story and built its interactive choices in Twine, following a protagonist working to expose corruption in their town.</p>
+<span class="project-tag">Twine</span><span class="project-tag">Interactive</span><span class="project-tag">Story Game</span>
+</article>
+</section>
+<section id="about">
+<p class="eyebrow">ABOUT ME</p>
+<h2>Designer mindset. <span class="accent">Developer hands.</span></h2>
+<p class="muted">I'm Benjamin Smith, a game development student focused on creating interactive experiences in Unreal Engine. I enjoy experimenting with mechanics, solving design problems, and turning greybox ideas into playable spaces.</p>
+</section>
+<section id="skills">
+<p class="eyebrow">TOOLS OF THE TRADE</p>
+<h2>My <span class="accent">toolkit.</span></h2>
+<span class="project-tag">Unreal Engine</span><span class="project-tag">Blueprints</span><span class="project-tag">Game Mechanics</span><span class="project-tag">UI Development</span><span class="project-tag">Level Design</span><span class="project-tag">Interactive Stories</span>
+</section>
+</main>
+<footer>© <span id="year"></span> Benjamin Smith · Smith Interactive</footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+document.querySelectorAll("[data-slider]").forEach((slider) => {
+ const slots = [...slider.querySelectorAll(".media-slot")];
+ const count = slider.querySelector(".media-count");
+ let active = 0;
+ const show = (index) => {
+  active = (index + slots.length) % slots.length;
+  slots.forEach((slot, slotIndex) => slot.classList.toggle("is-active", slotIndex === active));
+  count.textContent = String(active + 1) + " / " + String(slots.length);
+ };
+ slider.querySelector("[data-previous]").addEventListener("click", () => show(active - 1));
+ slider.querySelector("[data-next]").addEventListener("click", () => show(active + 1));
+});
+</script>
 </body>
 </html>
