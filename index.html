@@ -3,388 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smith Interactive | Game Developer</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-    ::selection { background: #8b5cf6; color: #fff; }
-    :focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
-    mark { background: #a78bfa; color: #100d18; }
-    body {
-      margin: 0;
-      background: #0b0b10;
-      color: #f5f3ff;
-      font-family: Arial, sans-serif;
-      line-height: 1.55;
-    }
-    header {
-      padding: 22px 8%;
-      border-bottom: 1px solid #292735;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    header a { color: #c4b5fd; text-decoration: none; }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    nav a {
-      color: #e6dcff;
-      border: 1px solid #51416d;
-      border-radius: 999px;
-      background: rgba(21, 20, 30, 0.8);
-      margin: 0;
-      padding: 7px 13px;
-      font-size: 14px;
-      text-decoration: none;
-      transition: background-color 160ms ease, border-color 160ms ease;
-    }
-    nav a:hover, nav a:focus-visible { background: #302047; border-color: #c4b5fd; }
-    .hero {
-      position: relative;
-      min-height: 58vh;
-      padding: 72px 8%;
-      display: flex;
-      justify-content: flex-start;
-      background: radial-gradient(ellipse at 80% 40%, #302047, #0b0b10 60%);
-      overflow: hidden;
-    }
-    .hero-copy { position: relative; z-index: 1; width: 56%; max-width: 650px; }
-    .hero-image-slot {
-      position: absolute;
-      right: 6%;
-      top: 50%;
-      transform: translateY(-50%);
-      width: min(36vw, 560px);
-      aspect-ratio: 16 / 10;
-      display: grid;
-      place-items: center;
-      border: 1px dashed #76649a;
-      border-radius: 20px;
-      background: linear-gradient(145deg, rgba(196,181,253,.08), rgba(21,20,30,.25));
-      color: #a99bc8;
-      letter-spacing: 2px;
-      font-size: 12px;
-    }
-    .hero-image-slot::before {
-      content: "＋";
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      margin-bottom: 6px;
-      border: 1px solid #76649a;
-      border-radius: 50%;
-      font-size: 24px;
-      font-weight: 300;
-    }
-    .eyebrow {
-      color: #c4b5fd;
-      letter-spacing: 3px;
-      font-size: 12px;
-    }
-    h1 {
-      font-size: clamp(42px, 5.7vw, 78px);
-      line-height: 1.05;
-      margin: 15px 0;
-      max-width: 850px;
-    }
-    .accent { color: #c4b5fd; }
-    .intro { max-width: 540px; color: #b7b3c7; }
-    .button {
-      display: inline-block;
-      background: #c4b5fd;
-      color: #111018;
-      padding: 12px 18px;
-      margin-top: 18px;
-      text-decoration: none;
-      font-weight: bold;
-      width: fit-content;
-    }
-    section { padding: 48px 8%; }
-    h2 { font-size: 36px; margin: 0 0 20px; }
-
-.project {
-  background: #15141e;
-  border: 1px solid #302b40;
-  border-radius: 16px;
-  padding: 18px;
-  margin-top: 16px;
-  overflow: hidden;
-}
-
-.project-featured {
-  position: relative;
-  isolation: isolate;
-}
-
-.project-featured::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("Puzzle_platformer.png") center / cover no-repeat;
-  opacity: 0.18;
-  z-index: -1;
-}
-
-.project--horror h3 {
-  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  letter-spacing: 0.025em;
-}
-.project--horror { font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; }
-.project--puzzle h3 {
-  font-family: "Trebuchet MS", Arial, sans-serif;
-  letter-spacing: 0.015em;
-}
-.project--puzzle { font-family: "Trebuchet MS", Arial, sans-serif; }
-.project--story h3 {
-  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
-  font-weight: 600;
-}
-.project--story { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; line-height: 1.75; }
-.project--story .eyebrow, .project--story .project-tag, .project--story .button { font-family: Arial, sans-serif; }
-
-.project-drekavac::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: center / cover no-repeat;
-  opacity: 0.18;
-  z-index: -1;
-}
-
-.project-image {
-  display: block;
-  width: 100%;
-  max-width: 760px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 12px;
-  margin: 18px auto;
-}
-.media-slider { width: 100%; max-width: 760px; margin: 18px auto; }
-.media-viewport {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border: 1px solid #51416d;
-  border-radius: 12px;
-  background: #0b0b10;
-}
-.media-slot { display: none; width: 100%; height: 100%; object-fit: cover; }
-.media-slot.is-active { display: block; }
-.media-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; }
-.media-controls button {
-  color: #f5f3ff;
-  border: 1px solid #51416d;
-  border-radius: 6px;
-  background: #15141e;
-  padding: 7px 12px;
-  cursor: pointer;
-}
-.media-controls button:hover { background: #302047; }
-.media-count { color: #b7b3c7; font-size: 13px; }
-.project h3 { margin: 8px 0 12px; }
-.project h4 { margin: 20px 0 6px; }
-.project p { margin-top: 10px; }
-.process-list { max-width: 950px; margin: 14px 0 4px; padding-left: 1.4rem; }
-.process-list { line-height: 1.68; }
-.process-list li::marker { color: #c4b5fd; }
-.process-list > li { margin: 0 0 15px; padding-left: 4px; }
-.process-list ul { list-style-type: circle; margin: 8px 0 2px; padding-left: 1.35rem; }
-.process-list ul > li { margin: 0 0 9px; padding-left: 3px; }
-.project-brands { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin: 12px 0 4px; }
-.brand-logo { display: inline-flex; align-items: center; gap: 7px; color: #d8ccff; font: 12px Arial, sans-serif; }
-.brand-logo img { display: block; width: 30px; height: 30px; object-fit: contain; }
-.brand-logo--unreal img { width: 136px; height: 60px; }
-.brand-logo--twine img { width: 58px; height: 78px; object-fit: contain; }
-.brand-logo--audacity img { filter: brightness(0) invert(1); }
-.toolkit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0 18px; }
-.toolkit-card { padding: 16px; border: 1px solid #302b40; border-radius: 12px; background: #15141e; }
-.toolkit-card .brand-logo { min-height: 78px; }
-.toolkit-notes { margin: 10px 0 0; padding-left: 1.25rem; color: #b7b3c7; }
-.toolkit-notes li { margin: 5px 0; }
-.toolkit-notes li::marker { color: #c4b5fd; }
-
-    .project-tag {
-      display: inline-block;
-      color: #d8ccff;
-      border: 1px solid #51416d;
-      padding: 5px 9px;
-      margin: 5px 5px 5px 0;
-      font-size: 12px;
-    }
-    .muted { color: #b7b3c7; }
-    footer {
-      border-top: 1px solid #292735;
-      padding: 25px 8%;
-      color: #aaa5ba;
-      font-size: 13px;
-    }
-    @media (max-width: 600px) {
-      header { align-items: flex-start; gap: 15px; flex-direction: column; }
-      nav { gap: 7px; }
-      nav a { padding: 7px 11px; }
-      section { padding-top: 36px; padding-bottom: 36px; }
-      .hero { min-height: 68vh; padding-top: 46px; padding-bottom: 30px; align-items: stretch; flex-direction: column; }
-      .hero-copy { width: 100%; max-width: none; }
-      .hero-image-slot { position: relative; top: auto; right: auto; transform: none; width: 100%; margin-top: 30px; }
-    }
-  </style>
+  <meta name="description" content="Benjamin Smith's game development portfolio featuring horror, puzzle and interactive story projects.">
+  <title>Smith Interactive | Benjamin Smith</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <a href="#"><strong>SMITH INTERACTIVE</strong></a>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
+    <a href="index.html"><strong>SMITH INTERACTIVE</strong></a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a>
+      <a href="journey.html">My Journey</a><a href="contact.html">Contact</a>
     </nav>
   </header>
-
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">GAME DEVELOPER · UNREAL ENGINE</p>
-        <h1>Benjamin Smith, <span class="accent">Making dreams playable. </span></h1>
-        <p class="intro">
-          I'm Benjamin Smith, a game development student studying Year 2 in Advanced Diploma Game Design creating
-          unusual mechanics, interactive experiences and playable worlds.
-        </p>
-        <a class="button" href="#projects">Explore my projects ↘</a>
+        <p class="eyebrow">Game developer · Unreal Engine</p>
+        <h1>Benjamin Smith,<br><span class="accent">making dreams playable.</span></h1>
+        <p class="intro">I’m a game development student who enjoys building unusual mechanics and playable worlds. Explore a few of my projects below.</p>
       </div>
-      <div class="hero-image-slot" role="img" aria-label="Reserved space for a profile or portfolio image">IMAGE SLOT</div>
+      <div class="hero-portrait"><img src="assets/benjamin-portrait.png" alt="Portrait of Benjamin Smith"></div>
     </section>
 
     <section id="projects">
-      <p class="eyebrow">PROJECTS</p>
-      <h2>Featured <span class="accent">projects.</span></h2>
-
-      <article class="project project-featured project-drekavac project--horror">
-        <p class="eyebrow">PROJECT 001 · IN DEVELOPMENT</p>
-        <h3>Drekavac's Hunt</h3>
-        <p class="muted">Drekavac's Hunt is a first-person puzzle horror game where you must survive and escape the monster's lair. You awaken in a cold, dark crypt. Notes from your mentor reveal that this place is a prison built to contain the monster. Solve puzzles and avoid the creature lurking in the shadows. Your light will guide you, but it may also give you away. Can you escape alive?</p>
-        <div class="media-slider" data-slider aria-label="Drekavac's Hunt media">
-          <div class="media-viewport">
-            <div class="media-slot is-active" aria-label="Empty media slot 1"></div>
-            <div class="media-slot" aria-label="Empty media slot 2"></div>
-            <div class="media-slot" aria-label="Empty media slot 3"></div>
+      <p class="eyebrow">Selected work</p>
+      <h2>Featured <span class="accent">projects</span></h2>
+      <div class="project-grid">
+        <article class="project project--horror">
+          <p class="eyebrow">Featured Project 001 · In progress</p>
+          <h3>Drekavac’s Hunt</h3>
+          <p class="project-meta">Updated 02.12.2026</p>
+          <div class="media-slider" data-slider aria-label="Drekavac’s Hunt image placeholders">
+            <div class="media-viewport"><div class="media-slot is-active" aria-label="Empty media slot 1"></div><div class="media-slot" aria-label="Empty media slot 2"></div><div class="media-slot" aria-label="Empty media slot 3"></div></div>
+            <div class="media-controls"><button type="button" data-previous aria-label="Previous image">←</button><span class="media-count" aria-live="polite">1 / 3</span><button type="button" data-next aria-label="Next image">→</button></div>
           </div>
-          <div class="media-controls">
-            <button type="button" data-previous aria-label="Previous media">←</button>
-            <span class="media-count" aria-live="polite">1 / 3</span>
-            <button type="button" data-next aria-label="Next media">→</button>
-          </div>
-        </div>
-        <a href="https://smithinteractive.itch.io/drecavacshunt"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="button">
-          Explore Drekavac's Hunt on itch.io ↗
-        </a>
-        <div class="project-brands" aria-label="Tools used">
-          <span class="brand-logo brand-logo--unreal"><img src="unreal-engine-logo-trim.png" alt="Unreal Engine"></span>
-          <span class="brand-logo brand-logo--audacity"><img src="https://cdn.simpleicons.org/audacity/ffffff" alt="Audacity">Audacity</span>
-        </div>
-        <span class="project-tag">Horror</span>
-        <span class="project-tag">Puzzle</span>
-        <span class="project-tag">First-Person</span>
-        <h4>The Process</h4>
-        <ul class="muted process-list">
-          <li>Built the player's sprint mechanic, including stamina and its user interface.</li>
-          <li>Created surface-aware footsteps. The first version used a sphere trace triggered by player movement. Since the player had no visible body, that approach caused issues. I added an invisible animated mesh and moved the trace to the animation instead.</li>
-          <li>Added the lantern system to control light intensity, drain over time and use fuel to keep the lantern lit or relight it.</li>
-          <li>Prototyped environmental sound and activity by sourcing ambience and programming rats that scurried through the crypt.
-            <ul>
-              <li>For the prototype, I made a basic AI that followed a spline and moved when activated by a trigger box.</li>
-              <li>In later builds, I changed the rats to move when the player approached and adjusted their movement to account for uneven landscape height.</li>
-              <li>I added rat sounds that play while they move and stop when they pause, with a random chance for a hiss before they move.</li>
-            </ul>
-          </li>
-          <li>Led sound design for the environment and UI: creating and sourcing sounds, implementing my own and a collaborator's audio, making sound choices and gathering feedback.
-            <ul>
-              <li>In the prototype, ambience played in 2D, music looped and other sounds played on random timers.</li>
-              <li>Later, I converted sounds to MetaSounds and used stereo panning to move them between the listener's ears.</li>
-              <li>I built Blueprints for area-based sounds, world-positioned audio with attenuation and sounds that change as the player progresses. Proximity cues included wind chimes that play when the player is near and the wind is strong enough.</li>
-              <li>I also triggered sounds from player and monster animations.</li>
-              <li>I created and edited audio in Audacity and Unreal Engine.</li>
-            </ul>
-          </li>
-        </ul>
-      </article>
+          <p class="muted">A first-person puzzle horror game set in a crypt built to contain a monster.</p>
+          <span class="project-tag">Horror</span><span class="project-tag">Puzzle</span>
+          <div><a class="button" href="drekavacs-hunt.html">Learn more</a></div>
+        </article>
 
-      <article class="project project-featured project--puzzle">
-        <p class="eyebrow">PROJECT 002 · IN DEVELOPMENT</p>
-        <h3>Just Another Puzzle Platformer</h3>
-        <a href="https://smithinteractive.itch.io/justanotherpuzzleplatform" target="_blank" rel="noopener noreferrer" class="button">Download &amp; Play From ITCH.io ↗</a>
-        <img src="PortfolioBG.png" alt="Just Another Puzzle Platformer gameplay" class="project-image">
-        <p class="muted">This puzzle platformer is built around breaking the rules. Players are encouraged—and sometimes required—to exploit mechanics, use literal cheats and find unexpected ways to progress.</p>
-        <div class="project-brands" aria-label="Tools used">
-          <span class="brand-logo brand-logo--unreal"><img src="unreal-engine-logo-trim.png" alt="Unreal Engine"></span>
-        </div>
-        <span class="project-tag">Blueprints</span>
-        <span class="project-tag">UI Design</span>
-        <span class="project-tag">Level Design</span>
-        <h4>The Process</h4>
-        <p class="muted">I prototyped the mechanics and UI in Blueprints, then designed the levels and developed the environments beyond the greybox stage.</p>
-        <h4>My contributions</h4>
-        <p class="muted">I developed the game mechanics and UI in Blueprints, designed every level and used models and textures from the Fab store to take the environments beyond the greybox stage.</p>
-      </article>
-      <article class="project project--story">
-        <p class="eyebrow">PROJECT 003 · WORK IN PROGRESS</p>
-        <h3>Interactive Story</h3>
-        <p class="muted">An interactive story that changes based on your choices. Follow the main character as they try to expose corruption in their town.</p>
-        <a href="https://smithinteractive.itch.io/hacked" target="_blank" rel="noopener noreferrer" class="button">Play Interactive Story On ITCH.io ↗</a>
-        <h4>My contributions</h4>
-        <p class="muted">I wrote the story and built its interactive mechanics in Twine.</p>
-        <h4>The Process</h4>
-        <p class="muted">I wrote the branching story and built its interactive choices in Twine, following a protagonist working to expose corruption in their town.</p>
-        <div class="project-brands" aria-label="Tools used">
-          <span class="brand-logo brand-logo--twine"><img src="twine-logo-trim.png" alt="Twine"></span>
-        </div>
-        <span class="project-tag">Interactive</span>
-        <span class="project-tag">Story Game</span>
-      </article>
+        <article class="project project--puzzle">
+          <p class="eyebrow">Featured Project 002 · On hold for school project</p>
+          <h3>Just Another Puzzle Platformer</h3>
+          <p class="project-meta">Updated 27.08.2026</p>
+          <img class="project-image" src="PortfolioBG.png" alt="Just Another Puzzle Platformer artwork">
+          <p class="muted">A puzzle platformer where players break the rules and use unexpected solutions to progress.</p>
+          <span class="project-tag">Puzzle</span><span class="project-tag">Platformer</span>
+          <div><a class="button" href="just-another-puzzle-platformer.html">Learn more</a></div>
+        </article>
+
+        <article class="project project--story">
+          <p class="eyebrow">Featured Project 003 · Complete</p>
+          <h3>Hhacked · Interactive Story</h3>
+          <p class="project-meta">Completed 13.05.2026</p>
+          <div class="placeholder-image" role="img" aria-label="Placeholder for Hhacked story artwork">Story image coming soon</div>
+          <p class="muted">A choice-driven story about exposing corruption in a small town.</p>
+          <span class="project-tag">Interactive story</span><span class="project-tag">Twine</span>
+          <div><a class="button" href="hhacked.html">Learn more</a></div>
+        </article>
+      </div>
     </section>
 
     <section id="about">
-      <p class="eyebrow">ABOUT ME</p>
+      <p class="eyebrow">About me</p>
       <h2>Designer mindset. <span class="accent">Developer hands.</span></h2>
-      <p class="muted">
-        I'm Benjamin Smith, a game development student focused on
-        creating interactive experiences in Unreal Engine. I enjoy
-        experimenting with mechanics, solving design problems and
-        turning greybox ideas into playable spaces.
-      </p>
+      <p class="muted">I’m Benjamin Smith, a game development student focused on interactive experiences. I enjoy experimenting with mechanics and finding better ways to turn ideas into playable spaces.</p>
+      <a class="journey-link" href="journey.html">Read about my journey →</a>
     </section>
 
     <section id="skills">
-      <p class="eyebrow">TOOLS OF THE TRADE</p>
-      <h2>My <span class="accent">toolkit.</span></h2>
+      <p class="eyebrow">Tools of the trade</p>
+      <h2>My <span class="accent">toolkit</span></h2>
       <div class="toolkit-grid">
-        <article class="toolkit-card">
-          <span class="brand-logo brand-logo--unreal"><img src="unreal-engine-logo-trim.png" alt="Unreal Engine"></span>
-          <ul class="toolkit-notes"><li>Blueprinting</li><li>Level Design</li><li>Animation Blending</li></ul> </li><li>Materials/li></ul>
-        </article>
-        <article class="toolkit-card">
-          <span class="brand-logo brand-logo--audacity"><img src="https://cdn.simpleicons.org/audacity/ffffff" alt="Audacity">Audacity</span>
-          <ul class="toolkit-notes"><li>Sound Blending</li><li>Sound Creating</li><li>Sound Mixing</li></ul>
-        </article>
-        <article class="toolkit-card">
-          <span class="brand-logo brand-logo--twine"><img src="twine-logo-trim.png" alt="Twine"></span>
-          <ul class="toolkit-notes"><li>Story Writing</li><li>Coding</li><li>Mechanics</li></ul>
-        </article>
+        <article class="toolkit-card"><span class="brand-logo"><img src="unreal-engine-logo-trim.png" alt="Unreal Engine"></span><ul class="muted"><li>Note for me</li><li>Note for me</li><li>Note for me</li></ul></article>
+        <article class="toolkit-card"><span class="brand-logo"><img src="https://cdn.simpleicons.org/audacity/ffffff" alt="Audacity">Audacity</span><ul class="muted"><li>Note for me</li><li>Note for me</li><li>Note for me</li></ul></article>
+        <article class="toolkit-card"><span class="brand-logo"><img src="twine-logo-trim.png" alt="Twine"></span><ul class="muted"><li>Note for me</li><li>Note for me</li><li>Note for me</li></ul></article>
       </div>
-      <span class="project-tag">Blueprints</span>
-      <span class="project-tag">Game Mechanics</span>
-      <span class="project-tag">UI Development</span>
-      <span class="project-tag">Level Design</span>
-      <span class="project-tag">Interactive Stories</span>
+      <p><span class="project-tag">Blueprints</span><span class="project-tag">Game mechanics</span><span class="project-tag">UI development</span><span class="project-tag">Level design</span><span class="project-tag">Interactive stories</span></p>
     </section>
   </main>
-
-  <footer>
-    © <span id="year"></span> Benjamin Smith · Smith Interactive
-  </footer>
+  <footer>© <span id="year"></span> Benjamin Smith · Smith Interactive · <a href="contact.html">Contact me</a></footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     document.querySelectorAll("[data-slider]").forEach((slider) => {
