@@ -24,7 +24,7 @@ h4 { margin: 20px 0 6px; }
 .intro { max-width: 620px; color: #b7b3c7; }
 section { padding: 42px 6%; }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: 18px; }
-.project { position: relative; background: #15141e; border: 1px solid #302b40; border-radius: 16px; padding: 18px; overflow: hidden; }
+.project { position: relative; display: flex; flex-direction: column; background: #15141e; border: 1px solid #302b40; border-radius: 16px; padding: 18px; overflow: hidden; }
 .project--horror { font-family: Georgia, "Palatino Linotype", serif; }
 .project--puzzle { font-family: "Trebuchet MS", Arial, sans-serif; }
 .project--story { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; line-height: 1.75; }
@@ -40,6 +40,8 @@ section { padding: 42px 6%; }
 .project-meta { color: #b7b3c7; font-size: 13px; }
 .project-tag { display: inline-block; color: #d8ccff; border: 1px solid #51416d; padding: 4px 8px; margin: 4px 4px 4px 0; font-size: 12px; }
 .button { display: inline-block; background: #c4b5fd; color: #111018; padding: 10px 15px; margin-top: 12px; text-decoration: none; font-weight: bold; border-radius: 4px; }
+.project > div:last-child { margin-top: auto; padding-top: 12px; }
+.project > div:last-child .button { display: inline-flex; width: 130px; min-height: 46px; align-items: center; justify-content: center; margin-top: 0; }
 .button:hover { background: #ddd2ff; }
 .button-secondary { background: transparent; color: #ddd2ff; border: 1px solid #76649a; }
 .toolkit-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 14px; }
@@ -59,4 +61,5 @@ section { padding: 42px 6%; }
 .placeholder-image { display: grid; place-items: center; min-height: 170px; aspect-ratio: 16/9; margin: 12px 0; border: 1px dashed #76649a; border-radius: 10px; color: #a99bc8; background: linear-gradient(145deg,rgba(196,181,253,.08),rgba(21,20,30,.25)); letter-spacing: 2px; font-size: 12px; }
 .sticky-download { position: fixed; right: 18px; bottom: 18px; z-index: 5; box-shadow: 0 5px 24px #0009; }
 footer { border-top: 1px solid #292735; padding: 22px 6%; color: #aaa5ba; font-size: 13px; }
+footer a.button { color: #111018; }
 @media(max-width:650px) { header { align-items: flex-start; flex-direction: column; } section { padding-top: 32px; padding-bottom: 32px; } .hero { min-height: 0; padding-top: 30px; padding-bottom: 30px; flex-wrap: wrap; } .hero-copy { flex-basis: 100%; } .hero-portrait { flex-basis: min(44vw,220px); width: min(44vw,220px); align-self: flex-end; margin-top: -8px; transform: none; } .detail-panel { margin-left: 5%; margin-right: 5%; } .sticky-download { right: 10px; bottom: 10px; } }
