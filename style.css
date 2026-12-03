@@ -63,3 +63,15 @@ section { padding: 42px 6%; }
 footer { border-top: 1px solid #292735; padding: 22px 6%; color: #aaa5ba; font-size: 13px; }
 footer a.button { color: #111018; }
 @media(max-width:650px) { header { align-items: flex-start; flex-direction: column; } section { padding-top: 32px; padding-bottom: 32px; } .hero { min-height: 0; padding-top: 30px; padding-bottom: 30px; flex-wrap: wrap; } .hero-copy { flex-basis: 100%; } .hero-portrait { flex-basis: min(44vw,220px); width: min(44vw,220px); align-self: flex-end; margin-top: -8px; transform: none; } .detail-panel { margin-left: 5%; margin-right: 5%; } .sticky-download { right: 10px; bottom: 10px; } }
+.project--hhacked {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.75)
+        ),
+        url("hhacked-book.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
