@@ -31,7 +31,36 @@ section { padding: 42px 6%; }
 .project--story .eyebrow, .project--story .button { font-family: Arial, sans-serif; }
 .project-image { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; margin: 12px 0; }
 .media-slider { width: 100%; margin: 12px 0; }
-.media-viewport { aspect-ratio: 16/9; overflow: hidden; border: 1px dashed #51416d; border-radius: 10px; background: linear-gradient(145deg,#17121e,#0b0b10); }
+
+.media-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid #51416d;
+  border-radius: 10px;
+  background: #0b0b10;
+}
+
+.media-slot {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.media-slot.is-active {
+  display: block;
+}
+
+.media-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .media-slot { display: none; width: 100%; height: 100%; }
 .media-slot.is-active { display: block; }
 .media-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 6px; }
