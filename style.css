@@ -121,3 +121,13 @@ footer a.button { color: #111018; }
   height: 100%;
   object-fit: contain;
 }
+
+/* Smaller Drekavac gallery */
+.detail-hero .media-slider {
+  max-width: 650px;
+  margin: 20px auto;
+}
+
+.detail-hero .media-viewport {
+  aspect-ratio: 16 / 9;
+}
