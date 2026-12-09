@@ -137,3 +137,13 @@ footer {
   flex-wrap: wrap;
   gap: 12px;
 }
+.button-secondary {
+  background: #302047;
+  color: #ffffff;
+  border: 1px solid #c4b5fd;
+}
+
+.button-secondary:hover {
+  background: #51416d;
+  color: #ffffff;
+}
