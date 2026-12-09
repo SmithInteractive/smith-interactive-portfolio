@@ -131,3 +131,9 @@ footer a.button { color: #111018; }
 .detail-hero .media-viewport {
   aspect-ratio: 16 / 9;
 }
+footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
